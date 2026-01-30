@@ -1,0 +1,386 @@
+/* reseteo básico pa que todo se mida bien */
+* {
+  box-sizing: border-box;
+}
+
+/* el fondo general de toda la página */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+
+  /* fondo con imagen, si no carga queda negro y no se ve feo */
+  background-image: url('fondo.jpeg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #000;
+
+  /* centra el chat en medio de la pantalla */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* caja principal del chat, aquí vive todo */
+.chat-container { 
+  background-color: rgba(34, 87, 49, 0.3); /* verde con transparencia */
+  width: 90%;
+  max-width: 400px;
+  min-height: 400px;
+  height: auto;
+  max-height: 95vh;
+
+  /* bordes redonditos pa que se vea bonito */
+  border-radius: 30px;
+  color: white;
+
+  /* todo se acomoda en columna */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 20px;
+
+  /* efecto tipo vidrio */
+  backdrop-filter: blur(2px);
+
+  /* sombra pa que resalte del fondo */
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+
+  position: relative; 
+}
+
+/* parte de arriba del chat */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* título del chat */
+.chat-header h1 {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* icono del menú hamburguesa */
+.menu-icon {
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* menú lateral que sale al tocar la hamburguesa */
+.menu-options {
+  position: absolute;
+  top: 50px;
+  left: 20px;
+
+  background-color: rgba(34, 87, 49, 0.85); /* verde más sólido */
+  border-radius: 12px;
+  padding: 10px;
+
+  /* empieza oculto */
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* botones del menú lateral */
+.menu-options button {
+  background-color: transparent;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  color: white;
+  padding: 6px;
+  cursor: pointer;
+}
+
+/* botón de iniciar sesión */
+.login-btn {
+  background-color: #4f7942;
+  border: none;
+  border-radius: 15px;
+  color: white;
+  padding: 8px 15px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* circulito con la letra del usuario */
+.circle-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #3a5e2c;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* menú que sale al tocar la letra del perfil */
+.perfil-menu {
+  position: absolute;
+  top: 50px;
+  right: 20px;
+
+  background-color: #4f7942;
+  border-radius: 10px;
+
+  display: none;
+  flex-direction: column;
+  padding: 10px;
+  gap: 6px;
+}
+
+/* botones del menú de perfil */
+.perfil-menu button {
+  background-color: transparent;
+  border: 1px solid #fff;
+  color: white;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+/* mensaje de bienvenida */
+.chat-message {
+  font-size: 1.2rem;
+  text-align: center;
+  margin-top: 5%;
+  margin-bottom: 5%;
+
+  /* para ocultarlo suavemente */
+  transition: opacity 0.3s ease;
+}
+
+/* cuando ya no se necesita el mensaje */
+.chat-message.hidden {
+  opacity: 0;
+  visibility: hidden;
+  height: 0;
+}
+
+/* contenedor de mensajes */
+#messages {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  overflow-y: auto;
+  margin: 10px 0;
+  padding-bottom: 10px;
+}
+
+/* quitamos la barrita fea del scroll */
+#messages::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* estilo general de cada mensaje */
+#messages .msg {
+  padding: 8px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+/* mensaje del usuario */
+.user-msg {
+  align-self: flex-end;
+  background-color: #3a5e2c;
+}
+
+/* mensaje del bot */
+.bot-msg {
+  align-self: flex-start;
+  background-color: #ffffff25;
+}
+
+/* barra donde se escribe el mensaje */
+.chat-input {
+  display: flex;
+  align-items: center;
+
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 25px;
+  padding: 10px 15px;
+
+  backdrop-filter: blur(4px);
+  position: relative;
+}
+
+/* input de texto */
+.chat-input input {
+  border: none;
+  background: none;
+  outline: none;
+  color: white;
+
+  flex: 1;
+  font-size: 1rem;
+  padding-left: 30px;
+}
+
+/* placeholder del input */
+.chat-input input::placeholder {
+  color: #ffffff;
+  opacity: 0.8;
+}
+
+/* botón de enviar */
+.chat-input button.send-btn {
+  background-color: #3a5e2c;
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+/* icono dentro del botón */
+.chat-input button img {
+  width: 24px;
+  height: 24px;
+}
+
+/* botón + flotante */
+.plus-button {
+  position: absolute;
+  bottom: 40px;   
+  left: 25px;
+
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+
+  background-color: #3a5e2c;
+  color: white;
+  font-size: 20px;
+  text-align: center;
+  line-height: 30px;
+
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* opciones que salen al tocar el + */
+.plus-options {
+  position: absolute;
+  bottom: 110px;
+  left: 15px;
+
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* botones de las opciones extra */
+.plus-options button {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* fondo oscuro del login */
+.login-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background-color: rgba(0, 0, 0, 0.6);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+}
+
+/* cajita del login */
+.login-box {
+  background-color: #2e5937;
+  padding: 20px;
+  border-radius: 15px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  color: white;
+  min-width: 250px;
+}
+
+/* inputs del login */
+.login-box input {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* botón del login */
+.login-box button {
+  background-color: #4f7942;
+  border: none;
+  color: white;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* === AJUSTES PARA CELULAR === */
+@media (max-width: 600px) {
+
+  /* el chat se hace un poquito más compacto */
+  .chat-container {
+    width: 95%;
+    padding: 15px;
+    border-radius: 20px;
+  }
+
+  /* título más pequeño */
+  .chat-header h1 {
+    font-size: 1.2rem;
+  }
+
+  /* texto del input más chico */
+  .chat-input input {
+    font-size: 0.9rem;
+  }
+
+  /* icono de enviar más pequeño */
+  .chat-input button img {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ajusta posición del botón + */
+  .plus-button {
+    bottom: 60px;
+    left: 10px;
+  }
+
+  /* ajusta posición de las opciones */
+  .plus-options {
+    bottom: 105px;
+    left: 10px;
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUETZAL</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="chat-container">
+
+    <!-- HEADER -->
+    <header class="chat-header">
+      <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+      <h1>Quetzal 🌽</h1>
+
+      <!-- LOGIN / PERFIL -->
+      <div id="loginPlaceholder">
+        <button class="login-btn" onclick="mostrarLoginModal()">
+          INICIAR SESIÓN
+        </button>
+      </div>
+    </header>
+
+    <!-- MENÚ LATERAL -->
+    <div class="menu-options" id="menu">
+      <button onclick="alert('Historial no disponible')">Historial</button>
+    </div>
+
+    <!-- MENSAJE BIENVENIDA -->
+    <div class="chat-message" id="welcomeMessage">
+      Tu asesor agrícola virtual
+      <br>
+      <span style="font-size: 12px;">¿En qué puedo ayudarte hoy?</span>
+    </div>
+
+    <!-- MENSAJES -->
+    <div id="messages"></div>
+
+    <!-- INPUT -->
+    <div class="chat-input">
+      <input 
+        type="text" 
+        id="messageInput" 
+        placeholder="Escribir un mensaje..."
+      >
+
+      <button class="send-btn" onclick="sendMessage()">
+        <img src="leaf-icon.png.jpeg" alt="Enviar">
+      </button>
+    </div>
+
+    <!-- BOTÓN + -->
+    <div class="plus-button" onclick="togglePlusOptions()">+</div>
+
+    <div class="plus-options" id="plusOptions">
+      <button onclick="alert('Lo sentimos, cámara no disponible')">📷 Cámara</button>
+      <button onclick="alert('Lo sentimos, galería no disponible')">🖼️ Galería</button>
+    </div>
+
+  </div>
+
+  <!-- MODAL LOGIN / PERFIL -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-box">
+
+      <input type="text" id="nombreInput" placeholder="Nombre">
+      <input type="email" id="correoInput" placeholder="Correo">
+      <input type="date" id="fechaInput">
+
+      <!-- BOTÓN PRINCIPAL -->
+      <button id="btnLogin" onclick="login()">Iniciar sesión</button>
+
+
+      <!-- ACCIONES SOLO CUANDO YA HAY SESIÓN -->
+      <div id="perfilAcciones" style="display:none; flex-direction: column; gap: 6px;">
+        <button onclick="mostrarLoginModal()">Cambiar cuenta</button>
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
